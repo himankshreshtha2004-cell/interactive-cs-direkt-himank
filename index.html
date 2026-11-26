@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Himank Shreshtha · Technical intern, interactive exhibits</title>
+<meta name="description" content="Himank Shreshtha builds the electronics that make museum exhibits respond to visitors: triggers, sensors, controllers and lights.">
+<link rel="stylesheet" href="assets/styles.css">
+<script>window.HS_DEFAULTS = {"palette":"p3","tabs":"focus","exh":"redraw"};</script>
+</head>
+<body data-palette="p3">
+
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#exhibits">Skip to the exhibits</a>
+<header class="bar">
+  <a class="mono" href="#home" data-target="home" aria-label="Himank Shreshtha, back to the top">HS</a>
+  <nav class="tabs" aria-label="Sections">
+    <span class="tab-ind" aria-hidden="true"></span>
+    <a class="tab" href="#about" data-target="about">About</a>
+    <a class="tab" href="#exhibits" data-target="exhibits">Exhibits</a>
+    <a class="tab" href="#built" data-target="built"><span class="long">Built to last</span><span class="short">Approach</span></a>
+    <a class="tab" href="#skills" data-target="skills">Skills</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="home" data-label="Himank Shreshtha">
+    <h1 class="name"><span class="line l1"><span>Himank</span></span><span class="line l2"><span>Shreshtha</span></span></h1>
+    <div class="hero-foot">
+      <p class="hero-sent">Technical intern at C S Direkt, New Delhi. I build the electronics that make museum exhibits respond to visitors.</p>
+      <a class="btn btn-hero" href="#exhibits" data-target="exhibits">See the exhibits <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec about grid" id="about" data-label="About">
+    <h2 class="reveal">What I do</h2>
+    <p class="lead reveal">Museum visitors press a button, place an object or turn a wheel, and the exhibit answers with light, sound or a story on a screen. I design and wire that answer: the sensors, controllers and lights hidden inside the display.</p>
+    <div class="explore reveal">
+      <div class="ex-qs" role="tablist" aria-label="About me">
+        <button class="ex-q" type="button" role="tab" id="q-who" aria-controls="p-who" aria-selected="true" tabindex="0"><span class="q-led" aria-hidden="true"></span><span class="q-txt">Who I am</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <button class="ex-q" type="button" role="tab" id="q-what" aria-controls="p-what" aria-selected="false" tabindex="-1"><span class="q-led" aria-hidden="true"></span><span class="q-txt">What I build</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <button class="ex-q" type="button" role="tab" id="q-where" aria-controls="p-where" aria-selected="false" tabindex="-1"><span class="q-led" aria-hidden="true"></span><span class="q-txt">Where I work</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <button class="ex-q" type="button" role="tab" id="q-how" aria-controls="p-how" aria-selected="false" tabindex="-1"><span class="q-led" aria-hidden="true"></span><span class="q-txt">How I work</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="ex-stage">
+        <div class="pane on" id="p-who" role="tabpanel" aria-labelledby="q-who" tabindex="0">
+          <p class="who-name">Himank Shreshtha</p>
+          <p class="who-role">Technical intern at C S Direkt, New Delhi</p>
+          <p class="who-text">C S Direkt builds museums, galleries and light-and-sound shows across India. In that team, I make the exhibits respond: the triggers, controllers and lights hidden inside them.</p>
+          <ul class="who-facts"><li>Technical intern</li><li>C S Direkt</li><li>New Delhi</li><li>Six exhibits wired in 2026</li></ul>
+        </div>
+        <div class="pane" id="p-what" role="tabpanel" aria-labelledby="q-what" tabindex="0">
+          <p class="pane-intro">Pick what a visitor does, and follow it through one of my exhibits.</p>
+    <div class="signal" aria-label="Follow one visitor action through an exhibit">
+      <div class="sg-top">
+        <div class="sg-choices" role="group" aria-label="Choose what the visitor does"><button class="sg-choice" type="button" aria-pressed="true" data-k="press"><span>Press a button</span></button><button class="sg-choice" type="button" aria-pressed="false" data-k="place"><span>Place an object</span></button><button class="sg-choice" type="button" aria-pressed="false" data-k="turn"><span>Turn a wheel</span></button></div>
+        <button class="sg-go" type="button" data-ex="drone">See it in Drone diorama <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="sg-flow">
+        <div class="sg-track" aria-hidden="true"><span class="sg-fill"></span><span class="sg-dot"></span></div>
+        <div class="sg-col" data-s="sense" data-label="Sense"><div class="sg-roll" aria-live="polite"><p class="sg-text"><b>Sense.</b> A push button closes a circuit under the visitor’s finger.</p></div></div>
+        <div class="sg-col" data-s="decide" data-label="Decide"><div class="sg-roll" aria-live="polite"><p class="sg-text"><b>Decide.</b> The controller reads the press and starts that field’s sequence.</p></div></div>
+        <div class="sg-col" data-s="respond" data-label="Respond"><div class="sg-roll" aria-live="polite"><p class="sg-text"><b>Respond.</b> The satellite blinks, then the drone over that field lights up.</p></div></div>
+      </div>
+    </div>
+        </div>
+        <div class="pane" id="p-where" role="tabpanel" aria-labelledby="q-where" tabindex="0">
+          <p class="pane-intro">From the first prototype on the bench to the wiring inside the finished exhibit. Pick a stop.</p>
+          <div class="route">
+            <svg class="route-line" viewBox="0 0 640 140" preserveAspectRatio="none" aria-hidden="true"><path d="M77 98 C 200 98, 210 42, 320 42 S 450 92, 563 92"/></svg>
+            <button class="stop" type="button" aria-pressed="true" data-i="0" style="left:12%;top:70%"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">The bench</span></button><button class="stop" type="button" aria-pressed="false" data-i="1" style="left:50%;top:30%"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Inside the build</span></button><button class="stop" type="button" aria-pressed="false" data-i="2" style="left:88%;top:66%"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">The gallery</span></button>
+            <span class="pin" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 31c-1-3-10-12-10-19a10 10 0 0 1 20 0c0 7-9 16-10 19z"/><circle cx="12" cy="12" r="4"/></svg></span>
+          </div>
+          <div class="stop-detail" aria-live="polite"><p class="sd on">At the C S Direkt workshop in the Mayapuri Industrial Area, New Delhi, every trigger is prototyped and tested first.</p><p class="sd">Controllers, wiring and power go inside the exhibit while the design team finishes the part visitors see.</p><p class="sd">The finished exhibit opens to visitors, ready to run all day for about ten years.</p></div>
+        </div>
+        <div class="pane" id="p-how" role="tabpanel" aria-labelledby="q-how" tabindex="0">
+          <p class="pane-intro">Four rules every build follows. Switch one on to see where it came from.</p>
+          <ul class="rules">
+            <li class="rule is-on"><button class="sw" type="button" role="switch" aria-checked="true"><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span><span class="sw-label">Choose the simplest part that will last</span></button><p class="rule-ex">Steering game: a potentiometer instead of a magnetic sensor.</p></li>
+            <li class="rule"><button class="sw" type="button" role="switch" aria-checked="false"><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span><span class="sw-label">Wire it, don’t trust wireless</span></button><p class="rule-ex">Fruit kiosk: a contact-closure trigger instead of a network command.</p></li>
+            <li class="rule"><button class="sw" type="button" role="switch" aria-checked="false"><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span><span class="sw-label">Nothing that can tangle or wear out</span></button><p class="rule-ex">Flap panel: a slip ring, so the wires never twist.</p></li>
+            <li class="rule"><button class="sw" type="button" role="switch" aria-checked="false"><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span><span class="sw-label">Test every trigger until it never misses</span></button><p class="rule-ex">Every exhibit: each button and sensor is pressed again and again before it leaves the bench.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec work grid" id="exhibits" data-label="Exhibits">
+    <div class="work-left">
+      <h2 class="reveal">Six exhibits, wired</h2>
+      <p class="sub reveal"><span class="on-wide">Press an exhibit to see it on the display, the way visitors trigger the real ones.</span><span class="on-phone">Tap an exhibit to open it, the way visitors trigger the real ones.</span> Turn to Challenges to see what was hard and how I solved it.</p>
+      <div class="ledger" aria-label="Exhibits" data-stagger>
+        <span class="row-hl" aria-hidden="true"></span>
+        <button class="row" type="button" aria-pressed="false" aria-controls="ex-drone acc-drone" data-ex="drone">
+          <span class="r-led" aria-hidden="true"></span>
+          <span class="r-text"><span class="r-name">Irrigation drone diorama</span><span class="r-kind">Buttons, LEDs and display</span></span>
+          <span class="r-year">2026</span>
+        </button>
+        <div class="acc" id="acc-drone" role="region" aria-label="Irrigation drone diorama">
+          <div class="acc-in"><div class="acc-body">
+            <div class="pager" role="group" aria-label="Exhibit page">
+          <span class="pg-ind" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-p="0">The build</button>
+          <button type="button" aria-pressed="false" data-p="1">Challenges</button>
+        </div>
+            <article class="panel on acc-panel">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the irrigation drone diorama"><rect class="d" pathLength="1" x="34" y="26" width="26" height="18" rx="4"/><rect class="d" pathLength="1" x="8" y="29" width="20" height="12" rx="3"/><rect class="d" pathLength="1" x="66" y="29" width="20" height="12" rx="3"/><circle class="led" cx="47" cy="35" r="4"/><path class="d dots" pathLength="1" d="M60 48 Q 160 40 214 104"/><rect class="d" pathLength="1" x="22" y="176" width="80" height="48" rx="10"/><rect class="d" pathLength="1" x="114" y="176" width="80" height="48" rx="10"/><rect class="d" pathLength="1" x="206" y="176" width="80" height="48" rx="10"/><rect class="d" pathLength="1" x="298" y="176" width="80" height="48" rx="10"/><path class="d" pathLength="1" d="M36 200 h52 M36 210 h52"/><path class="d" pathLength="1" d="M128 214 q10 -18 20 0 q10 -18 20 0"/><path class="d" pathLength="1" d="M222 190 v28 M236 190 v28 M250 190 v28 M264 190 v28"/><circle class="d" pathLength="1" cx="342" cy="200" r="14"/><path class="d" pathLength="1" d="M40 124 H84 M40 116 v8 M84 116 v8 M32 114 h16 M76 114 h16"/><rect class="d" pathLength="1" x="53" y="120" width="18" height="10" rx="4"/><path class="d" pathLength="1" d="M132 124 H176 M132 116 v8 M176 116 v8 M124 114 h16 M168 114 h16"/><rect class="d" pathLength="1" x="145" y="120" width="18" height="10" rx="4"/><path class="d" pathLength="1" d="M224 124 H268 M224 116 v8 M268 116 v8 M216 114 h16 M260 114 h16"/><rect class="d" pathLength="1" x="237" y="120" width="18" height="10" rx="4"/><path class="d" pathLength="1" d="M316 124 H360 M316 116 v8 M360 116 v8 M308 114 h16 M352 114 h16"/><rect class="d" pathLength="1" x="329" y="120" width="18" height="10" rx="4"/><circle class="led" cx="246" cy="146" r="6"/></svg>
+              <h3>Irrigation drone diorama</h3>
+              <p class="desc">A farm diorama in four sections, each watered a different way. Press a section’s button and a light on the satellite model comes on first, then that section’s drone lights up and a screen explains the system.</p>
+              <p class="choice"><b>The choice:</b> Water is shown with LEDs behind acrylic instead of real water, so nothing leaks or needs refilling.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>Irrigation drone diorama: challenges</h3>
+              <div class="chal">
+                <h4>A moving drone that wouldn’t last</h4>
+                <p><b>Problem.</b> The first design flew one drone over all four fields on a motorised XY table. Homing, belt wear and slow drift out of alignment would all need regular maintenance in a gallery that runs for years.</p>
+                <p><b>How I solved it.</b> I replaced it with four fixed drones, one LED each. The satellite lights first, then the chosen drone, so the sequence still reads as a flight with no moving parts at all.</p>
+              </div><div class="chal">
+                <h4>Water you can show but not spill</h4>
+                <p><b>Problem.</b> Each field had to show its irrigation working. Real water means pumps, leaks, algae and a refill schedule, none of which survive an unattended exhibit.</p>
+                <p><b>How I solved it.</b> LED strips behind frosted acrylic, switched in sequence, so light appears to run along the channels instead of water.</p>
+              </div>
+            </div>
+            </article>
+          </div></div>
+        </div>
+        <button class="row" type="button" aria-pressed="false" aria-controls="ex-fruit acc-fruit" data-ex="fruit">
+          <span class="r-led" aria-hidden="true"></span>
+          <span class="r-text"><span class="r-name">RFID fruit kiosk</span><span class="r-kind">RFID reader, buttons, media player</span></span>
+          <span class="r-year">2026</span>
+        </button>
+        <div class="acc" id="acc-fruit" role="region" aria-label="RFID fruit kiosk">
+          <div class="acc-in"><div class="acc-body">
+            <div class="pager" role="group" aria-label="Exhibit page">
+          <span class="pg-ind" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-p="0">The build</button>
+          <button type="button" aria-pressed="false" data-p="1">Challenges</button>
+        </div>
+            <article class="panel on acc-panel">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the rfid fruit kiosk"><rect class="d" pathLength="1" x="112" y="12" width="176" height="104" rx="14"/><path class="d" pathLength="1" d="M200 46 c-22 -10 -36 8 -32 26 c4 18 18 28 32 22 c14 6 28 -4 32 -22 c4 -18 -10 -36 -32 -26 Z"/><path class="d" pathLength="1" d="M200 46 q2 -12 12 -16"/><rect class="d" pathLength="1" x="24" y="136" width="352" height="92" rx="16"/><circle class="d" pathLength="1" cx="64" cy="166" r="11"/><circle class="d" pathLength="1" cx="94" cy="166" r="11"/><circle class="d" pathLength="1" cx="64" cy="198" r="11"/><circle class="d" pathLength="1" cx="94" cy="198" r="11"/><rect class="d" pathLength="1" x="142" y="150" width="64" height="64" rx="12"/><circle class="led" cx="174" cy="182" r="14"/><rect class="d" pathLength="1" x="232" y="152" width="26" height="22" rx="5"/><rect class="d" pathLength="1" x="266" y="152" width="26" height="22" rx="5"/><rect class="d" pathLength="1" x="300" y="152" width="26" height="22" rx="5"/><rect class="d" pathLength="1" x="334" y="152" width="26" height="22" rx="5"/><rect class="led" x="266" y="152" width="26" height="22" rx="5"/><circle class="d" pathLength="1" cx="245" cy="202" r="9"/><circle class="d" pathLength="1" cx="279" cy="202" r="9"/><circle class="d" pathLength="1" cx="313" cy="202" r="9"/><circle class="d" pathLength="1" cx="347" cy="202" r="9"/></svg>
+              <h3>RFID fruit kiosk</h3>
+              <p class="desc">Visitors place a 3D-printed fruit on the reader or press its button. One shared screen tells that fruit’s story while its backlit picture lights up. Whatever is triggered first plays to the end.</p>
+              <p class="choice"><b>The choice:</b> An ESP32 sends a simple wired trigger to the media player through an optocoupler, instead of a network command that could drop.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>RFID fruit kiosk: challenges</h3>
+              <div class="chal">
+                <h4>Two ways in, one screen</h4>
+                <p><b>Problem.</b> A visitor can set down a fruit while someone else presses a button. With both feeding one media player, clips would restart mid-story and the screen would jump between fruits.</p>
+                <p><b>How I solved it.</b> A first-come, first-served lock in the ESP32: the first trigger owns the screen until its clip ends, and every other input is ignored until then.</p>
+              </div><div class="chal">
+                <h4>More inputs than pins</h4>
+                <p><b>Problem.</b> Eight buttons and eight trigger outputs, on top of the RFID reader’s SPI bus, needed more clean pins than the ESP32 has free.</p>
+                <p><b>How I solved it.</b> An MCP23017 expander adds 16 pins over two I2C wires, and each output reaches the player through an optocoupler, so the two power supplies never share a ground.</p>
+              </div>
+            </div>
+            </article>
+          </div></div>
+        </div>
+        <button class="row" type="button" aria-pressed="false" aria-controls="ex-steer acc-steer" data-ex="steer">
+          <span class="r-led" aria-hidden="true"></span>
+          <span class="r-text"><span class="r-name">Two-player steering game</span><span class="r-kind">Steering wheels to game input</span></span>
+          <span class="r-year">2026</span>
+        </button>
+        <div class="acc" id="acc-steer" role="region" aria-label="Two-player steering game">
+          <div class="acc-in"><div class="acc-body">
+            <div class="pager" role="group" aria-label="Exhibit page">
+          <span class="pg-ind" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-p="0">The build</button>
+          <button type="button" aria-pressed="false" data-p="1">Challenges</button>
+        </div>
+            <article class="panel on acc-panel">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the two-player steering game"><rect class="d" pathLength="1" x="36" y="10" width="328" height="128" rx="16"/><path class="d" pathLength="1" d="M60 118 C 120 40, 180 120, 240 60 S 330 40, 344 30"/><path class="d" pathLength="1" d="M60 96 C 120 18, 180 98, 240 38"/><rect class="led" x="148" y="60" width="24" height="14" rx="5"/><rect class="d" pathLength="1" x="236" y="30" width="24" height="14" rx="5"/><circle class="d" pathLength="1" cx="130" cy="190" r="36"/><circle class="d" pathLength="1" cx="130" cy="190" r="9"/><path class="d" pathLength="1" d="M94 190 H121 M139 190 H166 M130 199 V226"/><circle class="d" pathLength="1" cx="270" cy="190" r="36"/><circle class="d" pathLength="1" cx="270" cy="190" r="9"/><path class="d" pathLength="1" d="M234 190 H261 M279 190 H306 M270 199 V226"/></svg>
+              <h3>Two-player steering game</h3>
+              <p class="desc">Two visitors race two cars on a large screen, each with a real steering wheel mounted below it. The design team builds the game; I built the wheels and their link to it.</p>
+              <p class="choice"><b>The choice:</b> A potentiometer on each wheel reads the steering, chosen over a magnetic sensor for a steady signal.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>Two-player steering game: challenges</h3>
+              <div class="chal">
+                <h4>Two wheels, two players</h4>
+                <p><b>Problem.</b> The design team’s game needed two separate, steady steering inputs, without anyone writing custom hardware drivers.</p>
+                <p><b>How I solved it.</b> Each wheel turns a potentiometer read by its own USB game-controller board. The computer sees two ordinary controllers, and the game gives one to each car.</p>
+              </div><div class="chal">
+                <h4>Visitors who turn too hard</h4>
+                <p><b>Problem.</b> A potentiometer only turns about 270°, and visitors will force a wheel past any limit. A snapped shaft would take one player out of the game.</p>
+                <p><b>How I solved it.</b> Mechanical end stops keep the wheel inside the potentiometer’s range, a flexible coupling absorbs knocks, and a small dead zone in code stops the car drifting when nobody steers.</p>
+              </div>
+            </div>
+            </article>
+          </div></div>
+        </div>
+        <button class="row" type="button" aria-pressed="false" aria-controls="ex-doppler acc-doppler" data-ex="doppler">
+          <span class="r-led" aria-hidden="true"></span>
+          <span class="r-text"><span class="r-name">Doppler effect exhibit</span><span class="r-kind">Motor, arm and speaker</span></span>
+          <span class="r-year">2026</span>
+        </button>
+        <div class="acc" id="acc-doppler" role="region" aria-label="Doppler effect exhibit">
+          <div class="acc-in"><div class="acc-body">
+            <div class="pager" role="group" aria-label="Exhibit page">
+          <span class="pg-ind" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-p="0">The build</button>
+          <button type="button" aria-pressed="false" data-p="1">Challenges</button>
+        </div>
+            <article class="panel on acc-panel">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the doppler effect exhibit"><circle class="d" pathLength="1" cx="170" cy="124" r="98"/><path class="d" pathLength="1" d="M170 124 L 236 74"/><rect class="d" pathLength="1" x="226" y="52" width="34" height="30" rx="8" transform="rotate(-37 243 67)"/><circle class="led" cx="170" cy="124" r="12"/><path class="d" pathLength="1" d="M286 48 q 12 18 0 40"/><path class="d" pathLength="1" d="M298 40 q 16 26 0 56"/><path class="d" pathLength="1" d="M310 32 q 20 34 0 72"/><path class="d" pathLength="1" d="M200 34 q -40 -8 -70 14"/><path class="d" pathLength="1" d="M206 14 q -66 -14 -112 26"/><circle class="d" pathLength="1" cx="338" cy="196" r="18"/><circle class="led" cx="338" cy="196" r="9"/></svg>
+              <h3>Doppler effect exhibit</h3>
+              <p class="desc">Press start and a speaker spins on a motorised arm behind a clear guard, so visitors hear its pitch rise as it comes towards them and fall as it moves away.</p>
+              <p class="choice"><b>The choice:</b> The rotating mechanism is built in-house, with a motor, bearing and speed controller, rather than bought as a ready-made turntable.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>Doppler effect exhibit: challenges</h3>
+              <div class="chal">
+                <h4>A spinning arm that wants to shake</h4>
+                <p><b>Problem.</b> A speaker on the end of an arm is an off-centre weight. At speed it vibrates, loosens fixings and wears the bearing early.</p>
+                <p><b>How I solved it.</b> A counterweight opposite the speaker balances the arm, and the speed controller ramps up and down gently instead of starting at full speed.</p>
+              </div><div class="chal">
+                <h4>Sound to a speaker that never stops turning</h4>
+                <p><b>Problem.</b> Wires running to a speaker on a rotating arm twist tight after only a few turns.</p>
+                <p><b>How I solved it.</b> The audio runs through a slip ring at the hub, and a run timer stops the arm after each demonstration to rest the motor.</p>
+              </div>
+            </div>
+            </article>
+          </div></div>
+        </div>
+        <button class="row" type="button" aria-pressed="false" aria-controls="ex-crop acc-crop" data-ex="crop">
+          <span class="r-led" aria-hidden="true"></span>
+          <span class="r-text"><span class="r-name">Crop-rotation wheel</span><span class="r-kind">Hall sensors and LEDs</span></span>
+          <span class="r-year">2026</span>
+        </button>
+        <div class="acc" id="acc-crop" role="region" aria-label="Crop-rotation wheel">
+          <div class="acc-in"><div class="acc-body">
+            <div class="pager" role="group" aria-label="Exhibit page">
+          <span class="pg-ind" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-p="0">The build</button>
+          <button type="button" aria-pressed="false" data-p="1">Challenges</button>
+        </div>
+            <article class="panel on acc-panel">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the crop-rotation wheel"><circle class="d" pathLength="1" cx="132" cy="126" r="100"/><path class="d" pathLength="1" d="M132 26 V226 M32 126 H232"/><circle class="d" pathLength="1" cx="132" cy="126" r="14"/><path class="d" pathLength="1" d="M84 82 v-26 M84 66 q-10 -8 -14 -18 M84 70 q10 -8 14 -18"/><path class="d" pathLength="1" d="M180 82 v-26 M172 64 h16 M174 72 h12"/><path class="d" pathLength="1" d="M84 198 v-26 M78 180 q6 -10 12 0"/><path class="d" pathLength="1" d="M180 198 v-26 M180 176 q12 -4 14 -14"/><path class="d" pathLength="1" d="M120 10 L132 24 L144 10"/><rect class="d" pathLength="1" x="272" y="44" width="108" height="164" rx="16"/><circle class="d" pathLength="1" cx="326" cy="80" r="10"/><circle class="d" pathLength="1" cx="326" cy="120" r="10"/><circle class="d" pathLength="1" cx="326" cy="160" r="10"/><circle class="led" cx="326" cy="160" r="10"/></svg>
+              <h3>Crop-rotation wheel</h3>
+              <p class="desc">Visitors turn an acrylic wheel to match each crop with its season. When the match is right, the wheel’s LEDs and a fixed panel beside it light up green.</p>
+              <p class="choice"><b>The choice:</b> Hall sensors read magnets set into the wheel, so alignment is detected without anything touching or wearing out.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>Crop-rotation wheel: challenges</h3>
+              <div class="chal">
+                <h4>Knowing exactly which crop is lined up</h4>
+                <p><b>Problem.</b> One magnet and one sensor can tell that something is aligned, but not which crop it is. Visitors also stop the wheel slightly off position.</p>
+                <p><b>How I solved it.</b> Each position carries its own pattern of magnets, read by a row of Hall sensors, so every crop gives a unique code. A gentle detent clicks the wheel into place so the reading stays clean.</p>
+              </div><div class="chal">
+                <h4>Lights on a wheel that spins forever</h4>
+                <p><b>Problem.</b> The wheel’s LEDs need power while visitors turn it in either direction, with no end stop.</p>
+                <p><b>How I solved it.</b> Power reaches the wheel through a slip ring on the axle, so it turns freely without twisting a single wire.</p>
+              </div>
+            </div>
+            </article>
+          </div></div>
+        </div>
+        <button class="row" type="button" aria-pressed="false" aria-controls="ex-flap acc-flap" data-ex="flap">
+          <span class="r-led" aria-hidden="true"></span>
+          <span class="r-text"><span class="r-name">Rotating flap panel</span><span class="r-kind">Slip ring and lit plaque</span></span>
+          <span class="r-year">2026</span>
+        </button>
+        <div class="acc" id="acc-flap" role="region" aria-label="Rotating flap panel">
+          <div class="acc-in"><div class="acc-body">
+            <div class="pager" role="group" aria-label="Exhibit page">
+          <span class="pg-ind" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-p="0">The build</button>
+          <button type="button" aria-pressed="false" data-p="1">Challenges</button>
+        </div>
+            <article class="panel on acc-panel">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the rotating flap panel"><path class="d" pathLength="1" d="M64 18 V36 M64 172 V192"/><rect class="d" pathLength="1" x="28" y="36" width="72" height="136" rx="12"/><path class="d" pathLength="1" d="M38 150 l18 -26 l14 16 l10 -12 l12 22"/><circle class="d" pathLength="1" cx="78" cy="66" r="7"/><path class="d" pathLength="1" d="M154 18 V36 M154 172 V192"/><rect class="d" pathLength="1" x="144" y="36" width="20" height="136" rx="6"/><path class="d" pathLength="1" d="M244 18 V36 M244 172 V192"/><rect class="d" pathLength="1" x="208" y="36" width="72" height="136" rx="12"/><path class="d" pathLength="1" d="M222 76 h44 M222 96 h44 M222 116 h30"/><path class="d" pathLength="1" d="M334 18 V36 M334 172 V192"/><rect class="d" pathLength="1" x="298" y="36" width="72" height="136" rx="12"/><path class="d" pathLength="1" d="M308 150 l18 -26 l14 16 l10 -12 l12 22"/><circle class="d" pathLength="1" cx="348" cy="66" r="7"/><rect class="led" x="214" y="58" width="44" height="6" rx="3"/><circle class="d" pathLength="1" cx="244" cy="206" r="13"/><circle class="d" pathLength="1" cx="244" cy="206" r="5"/></svg>
+              <h3>Rotating flap panel</h3>
+              <p class="desc">A row of flaps turns between a photograph and a text plaque about the farmer’s friends and foes. An LED inside the acrylic lights the plaque text.</p>
+              <p class="choice"><b>The choice:</b> The LED stays on and its power runs through a slip ring, so the wires never twist as a flap turns all the way round.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>Rotating flap panel: challenges</h3>
+              <div class="chal">
+                <h4>Even light inside a thin plaque</h4>
+                <p><b>Problem.</b> One LED lighting acrylic from a single point leaves a bright spot beside it and dim text at the far end.</p>
+                <p><b>How I solved it.</b> An LED strip runs along the whole edge and the text is etched into the acrylic, so light spreads and catches every letter evenly.</p>
+              </div><div class="chal">
+                <h4>Fewer parts that can fail</h4>
+                <p><b>Problem.</b> The first plan switched each plaque light on only when that side faced the visitor, which meant a position sensor and switching circuit inside every flap.</p>
+                <p><b>How I solved it.</b> The LED now stays on all the time. Dropping a sensor per flap removed the most likely point of failure, for the cost of a few watts.</p>
+              </div>
+            </div>
+            </article>
+          </div></div>
+        </div>
+      </div>
+    </div>
+      <div class="display is-idle reveal" id="display">
+        <div class="pager" role="group" aria-label="Display page">
+          <span class="pg-ind" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-p="0">The build</button>
+          <button type="button" aria-pressed="false" data-p="1">Challenges</button>
+        </div>
+        <div class="panels" aria-live="polite">
+          <article class="panel idle on" aria-label="Choose an exhibit">
+            <p class="idle-title">Press an exhibit to start</p>
+            <p class="idle-sub">Pick one from the list, or press a drawing.</p>
+            <div class="idle-grid"><button class="idle-ex" type="button" data-i="0"><svg viewBox="0 0 400 240" aria-hidden="true"><rect class="d" pathLength="1" x="34" y="26" width="26" height="18" rx="4"/><rect class="d" pathLength="1" x="8" y="29" width="20" height="12" rx="3"/><rect class="d" pathLength="1" x="66" y="29" width="20" height="12" rx="3"/><circle class="led" cx="47" cy="35" r="4"/><path class="d dots" pathLength="1" d="M60 48 Q 160 40 214 104"/><rect class="d" pathLength="1" x="22" y="176" width="80" height="48" rx="10"/><rect class="d" pathLength="1" x="114" y="176" width="80" height="48" rx="10"/><rect class="d" pathLength="1" x="206" y="176" width="80" height="48" rx="10"/><rect class="d" pathLength="1" x="298" y="176" width="80" height="48" rx="10"/><path class="d" pathLength="1" d="M36 200 h52 M36 210 h52"/><path class="d" pathLength="1" d="M128 214 q10 -18 20 0 q10 -18 20 0"/><path class="d" pathLength="1" d="M222 190 v28 M236 190 v28 M250 190 v28 M264 190 v28"/><circle class="d" pathLength="1" cx="342" cy="200" r="14"/><path class="d" pathLength="1" d="M40 124 H84 M40 116 v8 M84 116 v8 M32 114 h16 M76 114 h16"/><rect class="d" pathLength="1" x="53" y="120" width="18" height="10" rx="4"/><path class="d" pathLength="1" d="M132 124 H176 M132 116 v8 M176 116 v8 M124 114 h16 M168 114 h16"/><rect class="d" pathLength="1" x="145" y="120" width="18" height="10" rx="4"/><path class="d" pathLength="1" d="M224 124 H268 M224 116 v8 M268 116 v8 M216 114 h16 M260 114 h16"/><rect class="d" pathLength="1" x="237" y="120" width="18" height="10" rx="4"/><path class="d" pathLength="1" d="M316 124 H360 M316 116 v8 M360 116 v8 M308 114 h16 M352 114 h16"/><rect class="d" pathLength="1" x="329" y="120" width="18" height="10" rx="4"/><circle class="led" cx="246" cy="146" r="6"/></svg><span>Drone diorama</span></button><button class="idle-ex" type="button" data-i="1"><svg viewBox="0 0 400 240" aria-hidden="true"><rect class="d" pathLength="1" x="112" y="12" width="176" height="104" rx="14"/><path class="d" pathLength="1" d="M200 46 c-22 -10 -36 8 -32 26 c4 18 18 28 32 22 c14 6 28 -4 32 -22 c4 -18 -10 -36 -32 -26 Z"/><path class="d" pathLength="1" d="M200 46 q2 -12 12 -16"/><rect class="d" pathLength="1" x="24" y="136" width="352" height="92" rx="16"/><circle class="d" pathLength="1" cx="64" cy="166" r="11"/><circle class="d" pathLength="1" cx="94" cy="166" r="11"/><circle class="d" pathLength="1" cx="64" cy="198" r="11"/><circle class="d" pathLength="1" cx="94" cy="198" r="11"/><rect class="d" pathLength="1" x="142" y="150" width="64" height="64" rx="12"/><circle class="led" cx="174" cy="182" r="14"/><rect class="d" pathLength="1" x="232" y="152" width="26" height="22" rx="5"/><rect class="d" pathLength="1" x="266" y="152" width="26" height="22" rx="5"/><rect class="d" pathLength="1" x="300" y="152" width="26" height="22" rx="5"/><rect class="d" pathLength="1" x="334" y="152" width="26" height="22" rx="5"/><rect class="led" x="266" y="152" width="26" height="22" rx="5"/><circle class="d" pathLength="1" cx="245" cy="202" r="9"/><circle class="d" pathLength="1" cx="279" cy="202" r="9"/><circle class="d" pathLength="1" cx="313" cy="202" r="9"/><circle class="d" pathLength="1" cx="347" cy="202" r="9"/></svg><span>Fruit kiosk</span></button><button class="idle-ex" type="button" data-i="2"><svg viewBox="0 0 400 240" aria-hidden="true"><rect class="d" pathLength="1" x="36" y="10" width="328" height="128" rx="16"/><path class="d" pathLength="1" d="M60 118 C 120 40, 180 120, 240 60 S 330 40, 344 30"/><path class="d" pathLength="1" d="M60 96 C 120 18, 180 98, 240 38"/><rect class="led" x="148" y="60" width="24" height="14" rx="5"/><rect class="d" pathLength="1" x="236" y="30" width="24" height="14" rx="5"/><circle class="d" pathLength="1" cx="130" cy="190" r="36"/><circle class="d" pathLength="1" cx="130" cy="190" r="9"/><path class="d" pathLength="1" d="M94 190 H121 M139 190 H166 M130 199 V226"/><circle class="d" pathLength="1" cx="270" cy="190" r="36"/><circle class="d" pathLength="1" cx="270" cy="190" r="9"/><path class="d" pathLength="1" d="M234 190 H261 M279 190 H306 M270 199 V226"/></svg><span>Steering game</span></button><button class="idle-ex" type="button" data-i="3"><svg viewBox="0 0 400 240" aria-hidden="true"><circle class="d" pathLength="1" cx="170" cy="124" r="98"/><path class="d" pathLength="1" d="M170 124 L 236 74"/><rect class="d" pathLength="1" x="226" y="52" width="34" height="30" rx="8" transform="rotate(-37 243 67)"/><circle class="led" cx="170" cy="124" r="12"/><path class="d" pathLength="1" d="M286 48 q 12 18 0 40"/><path class="d" pathLength="1" d="M298 40 q 16 26 0 56"/><path class="d" pathLength="1" d="M310 32 q 20 34 0 72"/><path class="d" pathLength="1" d="M200 34 q -40 -8 -70 14"/><path class="d" pathLength="1" d="M206 14 q -66 -14 -112 26"/><circle class="d" pathLength="1" cx="338" cy="196" r="18"/><circle class="led" cx="338" cy="196" r="9"/></svg><span>Doppler exhibit</span></button><button class="idle-ex" type="button" data-i="4"><svg viewBox="0 0 400 240" aria-hidden="true"><circle class="d" pathLength="1" cx="132" cy="126" r="100"/><path class="d" pathLength="1" d="M132 26 V226 M32 126 H232"/><circle class="d" pathLength="1" cx="132" cy="126" r="14"/><path class="d" pathLength="1" d="M84 82 v-26 M84 66 q-10 -8 -14 -18 M84 70 q10 -8 14 -18"/><path class="d" pathLength="1" d="M180 82 v-26 M172 64 h16 M174 72 h12"/><path class="d" pathLength="1" d="M84 198 v-26 M78 180 q6 -10 12 0"/><path class="d" pathLength="1" d="M180 198 v-26 M180 176 q12 -4 14 -14"/><path class="d" pathLength="1" d="M120 10 L132 24 L144 10"/><rect class="d" pathLength="1" x="272" y="44" width="108" height="164" rx="16"/><circle class="d" pathLength="1" cx="326" cy="80" r="10"/><circle class="d" pathLength="1" cx="326" cy="120" r="10"/><circle class="d" pathLength="1" cx="326" cy="160" r="10"/><circle class="led" cx="326" cy="160" r="10"/></svg><span>Crop wheel</span></button><button class="idle-ex" type="button" data-i="5"><svg viewBox="0 0 400 240" aria-hidden="true"><path class="d" pathLength="1" d="M64 18 V36 M64 172 V192"/><rect class="d" pathLength="1" x="28" y="36" width="72" height="136" rx="12"/><path class="d" pathLength="1" d="M38 150 l18 -26 l14 16 l10 -12 l12 22"/><circle class="d" pathLength="1" cx="78" cy="66" r="7"/><path class="d" pathLength="1" d="M154 18 V36 M154 172 V192"/><rect class="d" pathLength="1" x="144" y="36" width="20" height="136" rx="6"/><path class="d" pathLength="1" d="M244 18 V36 M244 172 V192"/><rect class="d" pathLength="1" x="208" y="36" width="72" height="136" rx="12"/><path class="d" pathLength="1" d="M222 76 h44 M222 96 h44 M222 116 h30"/><path class="d" pathLength="1" d="M334 18 V36 M334 172 V192"/><rect class="d" pathLength="1" x="298" y="36" width="72" height="136" rx="12"/><path class="d" pathLength="1" d="M308 150 l18 -26 l14 16 l10 -12 l12 22"/><circle class="d" pathLength="1" cx="348" cy="66" r="7"/><rect class="led" x="214" y="58" width="44" height="6" rx="3"/><circle class="d" pathLength="1" cx="244" cy="206" r="13"/><circle class="d" pathLength="1" cx="244" cy="206" r="5"/></svg><span>Flap panel</span></button></div>
+          </article>
+          <article class="panel" id="ex-drone" aria-label="Irrigation drone diorama">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the irrigation drone diorama"><rect class="d" pathLength="1" x="34" y="26" width="26" height="18" rx="4"/><rect class="d" pathLength="1" x="8" y="29" width="20" height="12" rx="3"/><rect class="d" pathLength="1" x="66" y="29" width="20" height="12" rx="3"/><circle class="led" cx="47" cy="35" r="4"/><path class="d dots" pathLength="1" d="M60 48 Q 160 40 214 104"/><rect class="d" pathLength="1" x="22" y="176" width="80" height="48" rx="10"/><rect class="d" pathLength="1" x="114" y="176" width="80" height="48" rx="10"/><rect class="d" pathLength="1" x="206" y="176" width="80" height="48" rx="10"/><rect class="d" pathLength="1" x="298" y="176" width="80" height="48" rx="10"/><path class="d" pathLength="1" d="M36 200 h52 M36 210 h52"/><path class="d" pathLength="1" d="M128 214 q10 -18 20 0 q10 -18 20 0"/><path class="d" pathLength="1" d="M222 190 v28 M236 190 v28 M250 190 v28 M264 190 v28"/><circle class="d" pathLength="1" cx="342" cy="200" r="14"/><path class="d" pathLength="1" d="M40 124 H84 M40 116 v8 M84 116 v8 M32 114 h16 M76 114 h16"/><rect class="d" pathLength="1" x="53" y="120" width="18" height="10" rx="4"/><path class="d" pathLength="1" d="M132 124 H176 M132 116 v8 M176 116 v8 M124 114 h16 M168 114 h16"/><rect class="d" pathLength="1" x="145" y="120" width="18" height="10" rx="4"/><path class="d" pathLength="1" d="M224 124 H268 M224 116 v8 M268 116 v8 M216 114 h16 M260 114 h16"/><rect class="d" pathLength="1" x="237" y="120" width="18" height="10" rx="4"/><path class="d" pathLength="1" d="M316 124 H360 M316 116 v8 M360 116 v8 M308 114 h16 M352 114 h16"/><rect class="d" pathLength="1" x="329" y="120" width="18" height="10" rx="4"/><circle class="led" cx="246" cy="146" r="6"/></svg>
+              <h3>Irrigation drone diorama</h3>
+              <p class="desc">A farm diorama in four sections, each watered a different way. Press a section’s button and a light on the satellite model comes on first, then that section’s drone lights up and a screen explains the system.</p>
+              <p class="choice"><b>The choice:</b> Water is shown with LEDs behind acrylic instead of real water, so nothing leaks or needs refilling.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>Irrigation drone diorama: challenges</h3>
+              <div class="chal">
+                <h4>A moving drone that wouldn’t last</h4>
+                <p><b>Problem.</b> The first design flew one drone over all four fields on a motorised XY table. Homing, belt wear and slow drift out of alignment would all need regular maintenance in a gallery that runs for years.</p>
+                <p><b>How I solved it.</b> I replaced it with four fixed drones, one LED each. The satellite lights first, then the chosen drone, so the sequence still reads as a flight with no moving parts at all.</p>
+              </div><div class="chal">
+                <h4>Water you can show but not spill</h4>
+                <p><b>Problem.</b> Each field had to show its irrigation working. Real water means pumps, leaks, algae and a refill schedule, none of which survive an unattended exhibit.</p>
+                <p><b>How I solved it.</b> LED strips behind frosted acrylic, switched in sequence, so light appears to run along the channels instead of water.</p>
+              </div>
+            </div>
+          </article>
+          <article class="panel" id="ex-fruit" aria-label="RFID fruit kiosk">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the rfid fruit kiosk"><rect class="d" pathLength="1" x="112" y="12" width="176" height="104" rx="14"/><path class="d" pathLength="1" d="M200 46 c-22 -10 -36 8 -32 26 c4 18 18 28 32 22 c14 6 28 -4 32 -22 c4 -18 -10 -36 -32 -26 Z"/><path class="d" pathLength="1" d="M200 46 q2 -12 12 -16"/><rect class="d" pathLength="1" x="24" y="136" width="352" height="92" rx="16"/><circle class="d" pathLength="1" cx="64" cy="166" r="11"/><circle class="d" pathLength="1" cx="94" cy="166" r="11"/><circle class="d" pathLength="1" cx="64" cy="198" r="11"/><circle class="d" pathLength="1" cx="94" cy="198" r="11"/><rect class="d" pathLength="1" x="142" y="150" width="64" height="64" rx="12"/><circle class="led" cx="174" cy="182" r="14"/><rect class="d" pathLength="1" x="232" y="152" width="26" height="22" rx="5"/><rect class="d" pathLength="1" x="266" y="152" width="26" height="22" rx="5"/><rect class="d" pathLength="1" x="300" y="152" width="26" height="22" rx="5"/><rect class="d" pathLength="1" x="334" y="152" width="26" height="22" rx="5"/><rect class="led" x="266" y="152" width="26" height="22" rx="5"/><circle class="d" pathLength="1" cx="245" cy="202" r="9"/><circle class="d" pathLength="1" cx="279" cy="202" r="9"/><circle class="d" pathLength="1" cx="313" cy="202" r="9"/><circle class="d" pathLength="1" cx="347" cy="202" r="9"/></svg>
+              <h3>RFID fruit kiosk</h3>
+              <p class="desc">Visitors place a 3D-printed fruit on the reader or press its button. One shared screen tells that fruit’s story while its backlit picture lights up. Whatever is triggered first plays to the end.</p>
+              <p class="choice"><b>The choice:</b> An ESP32 sends a simple wired trigger to the media player through an optocoupler, instead of a network command that could drop.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>RFID fruit kiosk: challenges</h3>
+              <div class="chal">
+                <h4>Two ways in, one screen</h4>
+                <p><b>Problem.</b> A visitor can set down a fruit while someone else presses a button. With both feeding one media player, clips would restart mid-story and the screen would jump between fruits.</p>
+                <p><b>How I solved it.</b> A first-come, first-served lock in the ESP32: the first trigger owns the screen until its clip ends, and every other input is ignored until then.</p>
+              </div><div class="chal">
+                <h4>More inputs than pins</h4>
+                <p><b>Problem.</b> Eight buttons and eight trigger outputs, on top of the RFID reader’s SPI bus, needed more clean pins than the ESP32 has free.</p>
+                <p><b>How I solved it.</b> An MCP23017 expander adds 16 pins over two I2C wires, and each output reaches the player through an optocoupler, so the two power supplies never share a ground.</p>
+              </div>
+            </div>
+          </article>
+          <article class="panel" id="ex-steer" aria-label="Two-player steering game">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the two-player steering game"><rect class="d" pathLength="1" x="36" y="10" width="328" height="128" rx="16"/><path class="d" pathLength="1" d="M60 118 C 120 40, 180 120, 240 60 S 330 40, 344 30"/><path class="d" pathLength="1" d="M60 96 C 120 18, 180 98, 240 38"/><rect class="led" x="148" y="60" width="24" height="14" rx="5"/><rect class="d" pathLength="1" x="236" y="30" width="24" height="14" rx="5"/><circle class="d" pathLength="1" cx="130" cy="190" r="36"/><circle class="d" pathLength="1" cx="130" cy="190" r="9"/><path class="d" pathLength="1" d="M94 190 H121 M139 190 H166 M130 199 V226"/><circle class="d" pathLength="1" cx="270" cy="190" r="36"/><circle class="d" pathLength="1" cx="270" cy="190" r="9"/><path class="d" pathLength="1" d="M234 190 H261 M279 190 H306 M270 199 V226"/></svg>
+              <h3>Two-player steering game</h3>
+              <p class="desc">Two visitors race two cars on a large screen, each with a real steering wheel mounted below it. The design team builds the game; I built the wheels and their link to it.</p>
+              <p class="choice"><b>The choice:</b> A potentiometer on each wheel reads the steering, chosen over a magnetic sensor for a steady signal.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>Two-player steering game: challenges</h3>
+              <div class="chal">
+                <h4>Two wheels, two players</h4>
+                <p><b>Problem.</b> The design team’s game needed two separate, steady steering inputs, without anyone writing custom hardware drivers.</p>
+                <p><b>How I solved it.</b> Each wheel turns a potentiometer read by its own USB game-controller board. The computer sees two ordinary controllers, and the game gives one to each car.</p>
+              </div><div class="chal">
+                <h4>Visitors who turn too hard</h4>
+                <p><b>Problem.</b> A potentiometer only turns about 270°, and visitors will force a wheel past any limit. A snapped shaft would take one player out of the game.</p>
+                <p><b>How I solved it.</b> Mechanical end stops keep the wheel inside the potentiometer’s range, a flexible coupling absorbs knocks, and a small dead zone in code stops the car drifting when nobody steers.</p>
+              </div>
+            </div>
+          </article>
+          <article class="panel" id="ex-doppler" aria-label="Doppler effect exhibit">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the doppler effect exhibit"><circle class="d" pathLength="1" cx="170" cy="124" r="98"/><path class="d" pathLength="1" d="M170 124 L 236 74"/><rect class="d" pathLength="1" x="226" y="52" width="34" height="30" rx="8" transform="rotate(-37 243 67)"/><circle class="led" cx="170" cy="124" r="12"/><path class="d" pathLength="1" d="M286 48 q 12 18 0 40"/><path class="d" pathLength="1" d="M298 40 q 16 26 0 56"/><path class="d" pathLength="1" d="M310 32 q 20 34 0 72"/><path class="d" pathLength="1" d="M200 34 q -40 -8 -70 14"/><path class="d" pathLength="1" d="M206 14 q -66 -14 -112 26"/><circle class="d" pathLength="1" cx="338" cy="196" r="18"/><circle class="led" cx="338" cy="196" r="9"/></svg>
+              <h3>Doppler effect exhibit</h3>
+              <p class="desc">Press start and a speaker spins on a motorised arm behind a clear guard, so visitors hear its pitch rise as it comes towards them and fall as it moves away.</p>
+              <p class="choice"><b>The choice:</b> The rotating mechanism is built in-house, with a motor, bearing and speed controller, rather than bought as a ready-made turntable.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>Doppler effect exhibit: challenges</h3>
+              <div class="chal">
+                <h4>A spinning arm that wants to shake</h4>
+                <p><b>Problem.</b> A speaker on the end of an arm is an off-centre weight. At speed it vibrates, loosens fixings and wears the bearing early.</p>
+                <p><b>How I solved it.</b> A counterweight opposite the speaker balances the arm, and the speed controller ramps up and down gently instead of starting at full speed.</p>
+              </div><div class="chal">
+                <h4>Sound to a speaker that never stops turning</h4>
+                <p><b>Problem.</b> Wires running to a speaker on a rotating arm twist tight after only a few turns.</p>
+                <p><b>How I solved it.</b> The audio runs through a slip ring at the hub, and a run timer stops the arm after each demonstration to rest the motor.</p>
+              </div>
+            </div>
+          </article>
+          <article class="panel" id="ex-crop" aria-label="Crop-rotation wheel">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the crop-rotation wheel"><circle class="d" pathLength="1" cx="132" cy="126" r="100"/><path class="d" pathLength="1" d="M132 26 V226 M32 126 H232"/><circle class="d" pathLength="1" cx="132" cy="126" r="14"/><path class="d" pathLength="1" d="M84 82 v-26 M84 66 q-10 -8 -14 -18 M84 70 q10 -8 14 -18"/><path class="d" pathLength="1" d="M180 82 v-26 M172 64 h16 M174 72 h12"/><path class="d" pathLength="1" d="M84 198 v-26 M78 180 q6 -10 12 0"/><path class="d" pathLength="1" d="M180 198 v-26 M180 176 q12 -4 14 -14"/><path class="d" pathLength="1" d="M120 10 L132 24 L144 10"/><rect class="d" pathLength="1" x="272" y="44" width="108" height="164" rx="16"/><circle class="d" pathLength="1" cx="326" cy="80" r="10"/><circle class="d" pathLength="1" cx="326" cy="120" r="10"/><circle class="d" pathLength="1" cx="326" cy="160" r="10"/><circle class="led" cx="326" cy="160" r="10"/></svg>
+              <h3>Crop-rotation wheel</h3>
+              <p class="desc">Visitors turn an acrylic wheel to match each crop with its season. When the match is right, the wheel’s LEDs and a fixed panel beside it light up green.</p>
+              <p class="choice"><b>The choice:</b> Hall sensors read magnets set into the wheel, so alignment is detected without anything touching or wearing out.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>Crop-rotation wheel: challenges</h3>
+              <div class="chal">
+                <h4>Knowing exactly which crop is lined up</h4>
+                <p><b>Problem.</b> One magnet and one sensor can tell that something is aligned, but not which crop it is. Visitors also stop the wheel slightly off position.</p>
+                <p><b>How I solved it.</b> Each position carries its own pattern of magnets, read by a row of Hall sensors, so every crop gives a unique code. A gentle detent clicks the wheel into place so the reading stays clean.</p>
+              </div><div class="chal">
+                <h4>Lights on a wheel that spins forever</h4>
+                <p><b>Problem.</b> The wheel’s LEDs need power while visitors turn it in either direction, with no end stop.</p>
+                <p><b>How I solved it.</b> Power reaches the wheel through a slip ring on the axle, so it turns freely without twisting a single wire.</p>
+              </div>
+            </div>
+          </article>
+          <article class="panel" id="ex-flap" aria-label="Rotating flap panel">
+            <div class="pg pg-build on">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Line drawing of the rotating flap panel"><path class="d" pathLength="1" d="M64 18 V36 M64 172 V192"/><rect class="d" pathLength="1" x="28" y="36" width="72" height="136" rx="12"/><path class="d" pathLength="1" d="M38 150 l18 -26 l14 16 l10 -12 l12 22"/><circle class="d" pathLength="1" cx="78" cy="66" r="7"/><path class="d" pathLength="1" d="M154 18 V36 M154 172 V192"/><rect class="d" pathLength="1" x="144" y="36" width="20" height="136" rx="6"/><path class="d" pathLength="1" d="M244 18 V36 M244 172 V192"/><rect class="d" pathLength="1" x="208" y="36" width="72" height="136" rx="12"/><path class="d" pathLength="1" d="M222 76 h44 M222 96 h44 M222 116 h30"/><path class="d" pathLength="1" d="M334 18 V36 M334 172 V192"/><rect class="d" pathLength="1" x="298" y="36" width="72" height="136" rx="12"/><path class="d" pathLength="1" d="M308 150 l18 -26 l14 16 l10 -12 l12 22"/><circle class="d" pathLength="1" cx="348" cy="66" r="7"/><rect class="led" x="214" y="58" width="44" height="6" rx="3"/><circle class="d" pathLength="1" cx="244" cy="206" r="13"/><circle class="d" pathLength="1" cx="244" cy="206" r="5"/></svg>
+              <h3>Rotating flap panel</h3>
+              <p class="desc">A row of flaps turns between a photograph and a text plaque about the farmer’s friends and foes. An LED inside the acrylic lights the plaque text.</p>
+              <p class="choice"><b>The choice:</b> The LED stays on and its power runs through a slip ring, so the wires never twist as a flap turns all the way round.</p>
+            </div>
+            <div class="pg pg-chal">
+              <h3>Rotating flap panel: challenges</h3>
+              <div class="chal">
+                <h4>Even light inside a thin plaque</h4>
+                <p><b>Problem.</b> One LED lighting acrylic from a single point leaves a bright spot beside it and dim text at the far end.</p>
+                <p><b>How I solved it.</b> An LED strip runs along the whole edge and the text is etched into the acrylic, so light spreads and catches every letter evenly.</p>
+              </div><div class="chal">
+                <h4>Fewer parts that can fail</h4>
+                <p><b>Problem.</b> The first plan switched each plaque light on only when that side faced the visitor, which meant a position sensor and switching circuit inside every flap.</p>
+                <p><b>How I solved it.</b> The LED now stays on all the time. Dropping a sensor per flap removed the most likely point of failure, for the cost of a few watts.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+    </div>
+  </section>
+
+  <section class="sec choices" id="built" data-label="Built to last">
+    <div class="life reveal">
+      <div class="life-text">
+        <h2>Built to last ten years</h2>
+        <p class="life-lead">Every exhibit is pressed thousands of times by people who never read the instructions.</p>
+        <p class="life-body">It has to keep working without me beside it. So good means fewer parts, wired links over wireless ones, and nothing that can tangle, drift or quietly wear out.</p>
+      </div>
+      <div class="life-meter">
+        <p class="lm-count"><span class="lm-num">3,650</span></p>
+        <p class="lm-label" aria-live="polite">mornings switched on, <span class="lm-years">after 10 years</span></p>
+        <div class="lm-rail" style="--p: 1">
+          <span class="lm-fill" aria-hidden="true"></span>
+          <input class="lm-range" id="years" type="range" min="1" max="10" step="1" value="10" aria-label="Years on display" aria-valuetext="10 years">
+        </div>
+        <div class="lm-ends" aria-hidden="true"><span>Year 1</span><span>Year 10</span></div>
+        <p class="lm-note">Built to still answer every press when the gallery turns ten.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec skills grid" id="skills" data-label="Skills">
+    <h2 class="reveal">Skills and tools</h2>
+    <p class="sub reveal">Press a part to see what it does and where it went, or pick an exhibit to light up every part inside it.</p>
+    <div class="board">
+      <div class="readout reveal" aria-live="polite">
+        <div class="ro-top"><span class="ro-led" aria-hidden="true"></span><span class="ro-state">Ready</span></div>
+        <div class="ro-body">
+          <p class="ro-name">15 parts in six exhibits</p>
+          <p class="ro-text">Press any part to see what it does, or pick an exhibit to light up the parts inside it.</p>
+          <div class="ro-tags"></div>
+        </div>
+      </div>
+      <div class="board-main">
+        <div class="filters" data-stagger role="group" aria-label="Light up the parts used in an exhibit"><button class="fpill" type="button" aria-pressed="false" data-f="drone"><span class="f-led" aria-hidden="true"></span>Drone diorama</button><button class="fpill" type="button" aria-pressed="false" data-f="fruit"><span class="f-led" aria-hidden="true"></span>Fruit kiosk</button><button class="fpill" type="button" aria-pressed="false" data-f="steer"><span class="f-led" aria-hidden="true"></span>Steering game</button><button class="fpill" type="button" aria-pressed="false" data-f="doppler"><span class="f-led" aria-hidden="true"></span>Doppler exhibit</button><button class="fpill" type="button" aria-pressed="false" data-f="crop"><span class="f-led" aria-hidden="true"></span>Crop wheel</button><button class="fpill" type="button" aria-pressed="false" data-f="flap"><span class="f-led" aria-hidden="true"></span>Flap panel</button></div>
+        <div class="keys">
+          <div class="kgroup">
+            <p class="kg-name">Controllers</p>
+            <div class="kkeys" data-stagger><button class="key" type="button" aria-pressed="false" data-ex="fruit" data-d="The brain of the fruit kiosk: it reads the RFID tag and the buttons, then tells the media player what to play."><span class="k-led" aria-hidden="true"></span><span>ESP32 microcontroller</span></button><button class="key" type="button" aria-pressed="false" data-ex="fruit" data-d="Adds 16 pins over two I2C wires, enough for eight buttons and eight trigger outputs."><span class="k-led" aria-hidden="true"></span><span>MCP23017 I/O expander</span></button><button class="key" type="button" aria-pressed="false" data-ex="fruit" data-d="Whatever is triggered first owns the screen until its clip ends; every other input waits."><span class="k-led" aria-hidden="true"></span><span>First-come, first-served trigger logic</span></button></div>
+          </div>
+          <div class="kgroup">
+            <p class="kg-name">Sensing</p>
+            <div class="kkeys" data-stagger><button class="key" type="button" aria-pressed="false" data-ex="fruit" data-d="Reads the tag hidden in each 3D-printed fruit the moment a visitor sets it down."><span class="k-led" aria-hidden="true"></span><span>RC522 RFID reader</span></button><button class="key" type="button" aria-pressed="false" data-ex="crop" data-d="Detect which crop is lined up with which season, with nothing touching or wearing out."><span class="k-led" aria-hidden="true"></span><span>Hall-effect sensors and magnets</span></button><button class="key" type="button" aria-pressed="false" data-ex="steer" data-d="Turn each steering wheel’s angle into a smooth game input."><span class="k-led" aria-hidden="true"></span><span>Potentiometers</span></button><button class="key" type="button" aria-pressed="false" data-ex="drone fruit doppler" data-d="The simplest way for a visitor to ask an exhibit to start, built to take thousands of presses."><span class="k-led" aria-hidden="true"></span><span>Push-button triggers</span></button></div>
+          </div>
+          <div class="kgroup">
+            <p class="kg-name">Light and motion</p>
+            <div class="kkeys" data-stagger><button class="key" type="button" aria-pressed="false" data-ex="drone" data-d="Light the drones and the satellite in a timed sequence."><span class="k-led" aria-hidden="true"></span><span>12 V LED modules</span></button><button class="key" type="button" aria-pressed="false" data-ex="drone" data-d="Make irrigation channels look like flowing water, and backlight dioramas on the wall."><span class="k-led" aria-hidden="true"></span><span>LED strips behind acrylic</span></button><button class="key" type="button" aria-pressed="false" data-ex="fruit" data-d="Each fruit’s picture lights up while its story plays on the screen."><span class="k-led" aria-hidden="true"></span><span>Backlit graphics</span></button><button class="key" type="button" aria-pressed="false" data-ex="doppler" data-d="Spin the speaker arm at a steady, safe speed, with a gentle start and stop."><span class="k-led" aria-hidden="true"></span><span>DC motor and speed controller</span></button></div>
+          </div>
+          <div class="kgroup">
+            <p class="kg-name">Integration</p>
+            <div class="kkeys" data-stagger><button class="key" type="button" aria-pressed="false" data-ex="fruit" data-d="Passes a trigger between two circuits without joining their grounds."><span class="k-led" aria-hidden="true"></span><span>Optocoupler isolation</span></button><button class="key" type="button" aria-pressed="false" data-ex="fruit" data-d="A plain switch signal that any media player understands and that never drops out."><span class="k-led" aria-hidden="true"></span><span>Contact-closure triggers</span></button><button class="key" type="button" aria-pressed="false" data-ex="flap" data-d="Carry power through a part that turns all the way round, so wires never twist."><span class="k-led" aria-hidden="true"></span><span>Slip rings</span></button><button class="key" type="button" aria-pressed="false" data-ex="drone fruit steer doppler crop flap" data-d="Every build starts with a wiring plan, a power budget and costs split between the technical and design teams."><span class="k-led" aria-hidden="true"></span><span>Wiring, power and cost estimates</span></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot" id="contact">
+  <div class="foot-left">
+    <h2 class="reveal">Building an exhibit? Let’s make it answer.</h2>
+    <a class="btn btn-field reveal" href="mailto:himankshreshtha2004@gmail.com">Email me <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+  <ul class="foot-links reveal">
+    <li><span>Email</span><a href="mailto:himankshreshtha2004@gmail.com">himankshreshtha2004@gmail.com</a></li>
+    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/himank-shreshtha-232b79440" target="_blank" rel="noopener">himank-shreshtha</a></li>
+    <li><span>Based in</span>New Delhi, India</li>
+  </ul>
+  <div class="foot-legal"><span>© 2026 Himank Shreshtha</span><a href="#home" data-target="home">Back to the top</a></div>
+  <div class="wordmark" aria-hidden="true">Himank</div>
+</footer>
+<div class="curtain" aria-hidden="true"><span></span></div>
+<script>window.HS_NAMES = {"drone":"Drone diorama","fruit":"Fruit kiosk","steer":"Steering game","doppler":"Doppler exhibit","crop":"Crop wheel","flap":"Flap panel"}; window.HS_SIGNAL = [{"k":"press","label":"Press a button","ex":"drone","sense":"A push button closes a circuit under the visitor’s finger.","decide":"The controller reads the press and starts that field’s sequence.","respond":"The satellite blinks, then the drone over that field lights up."},{"k":"place","label":"Place an object","ex":"fruit","sense":"An RFID reader finds the tag hidden inside the 3D-printed fruit.","decide":"The ESP32 checks it is first in line and triggers the media player.","respond":"That fruit’s story plays on the screen as its picture lights up."},{"k":"turn","label":"Turn a wheel","ex":"crop","sense":"Hall sensors read the pattern of magnets set into the wheel.","decide":"The code matches the crop in view to the season it belongs to.","respond":"When the match is right, the panel beside the wheel glows green."}];</script>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
